@@ -27,3 +27,7 @@ wrangler.toml
 .claude/scheduled_tasks.lock
 .serena/
 .playwright-mcp/
+
+# api.newt239.dev から同期する
+content/works/
+public/images/

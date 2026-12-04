@@ -13,6 +13,7 @@ export default defineContentConfig({
         github: z.string().optional(),
         url: z.url().optional(),
         order: z.number().optional(),
+        ogImage: z.string(),
         images: z.array(
           z.object({
             src: z.string(),

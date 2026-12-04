@@ -11,11 +11,11 @@
     }
   },
   "scripts": {
-    "build": "nuxt build",
+    "build": "node scripts/sync-content.ts && nuxt build",
     "compress": "node scripts/compress-images.ts",
-    "content": "node scripts/generate-og-images.ts && node scripts/generate-llms-txt.ts && node scripts/generate-link-cards.ts",
-    "dev": "nuxt dev",
-    "generate": "nuxt generate",
+    "content": "node scripts/sync-content.ts && node scripts/generate-og-images.ts && node scripts/generate-llms-txt.ts && node scripts/generate-link-cards.ts",
+    "dev": "node scripts/sync-content.ts && nuxt dev",
+    "generate": "node scripts/sync-content.ts && nuxt generate",
     "icons": "node scripts/generate-app-icons.ts",
     "lint": "eslint .",
     "lint:css": "stylelint \"**/*.{css,vue}\"",
@@ -26,6 +26,7 @@
     "postinstall": "nuxt prepare",
     "preview": "nuxt preview",
     "serve:static": "serve .output/public --listen 3100 --no-port-switching",
+    "sync": "node scripts/sync-content.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

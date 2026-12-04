@@ -6,13 +6,11 @@ import type { LinkCard } from "~/lib/link-card";
 
 const props = defineProps<{ url: string }>();
 
-const card = (linkCards as Record<string, LinkCard>)[props.url];
-if (!card) {
-  throw new Error(`${props.url} のリンクカードがありません。pnpm run content を実行してください`);
-}
+// 管理画面で追加したリンクは pnpm run content を実行するまでカードがないため、テキストリンクで出す
+const card = (linkCards as Record<string, LinkCard | undefined>)[props.url];
 
 const duration = (() => {
-  const seconds = card.youtube?.durationSeconds;
+  const seconds = card?.youtube?.durationSeconds;
   if (seconds === undefined) return undefined;
   const parts = [Math.floor(seconds / 3600), Math.floor((seconds % 3600) / 60), seconds % 60];
   return parts
@@ -23,7 +21,11 @@ const duration = (() => {
 </script>
 
 <template>
+  <p v-if="!card">
+    <a :href="url" target="_blank" rel="noopener noreferrer">{{ url }}</a>
+  </p>
   <a
+    v-else
     :href="url"
     target="_blank"
     rel="noopener noreferrer"

@@ -1,10 +1,14 @@
 <script setup lang="ts">
 import { IconExternalLink } from "@tabler/icons-vue";
 
-import { timeline, type TimelineItem } from "~/lib/timeline";
+import type { TimelineItem } from "~/lib/timeline";
+
+const { contentApiUrl } = useRuntimeConfig().public;
+const { data: timeline, error } = await useFetch<TimelineItem[]>(`${contentApiUrl}/timeline`);
+if (error.value) throw error.value;
 
 const years: { year: number; items: TimelineItem[] }[] = [];
-for (const item of timeline.toSorted((a, b) => b.start.localeCompare(a.start))) {
+for (const item of (timeline.value ?? []).toSorted((a, b) => b.start.localeCompare(a.start))) {
   const year = Number(item.start.slice(0, 4));
   const last = years.at(-1);
   if (last?.year === year) {
@@ -25,7 +29,7 @@ for (const item of timeline.toSorted((a, b) => b.start.localeCompare(a.start))) 
           <component
             :is="item.src ? 'a' : 'div'"
             v-for="item in year.items"
-            :key="item.title"
+            :key="item.id"
             v-reveal
             :href="item.src || undefined"
             :target="item.src ? '_blank' : undefined"

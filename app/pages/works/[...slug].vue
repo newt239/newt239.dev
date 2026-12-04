@@ -15,7 +15,6 @@ if (!data.value) {
   throw createError({ statusCode: 404, fatal: true });
 }
 const work = data.value;
-const workSlug = work.path.split("/")[2] ?? "";
 const workUrl = `${siteUrl}${work.path}`;
 const githubUrl = work.github ? `https://github.com/${work.github}` : undefined;
 
@@ -30,7 +29,7 @@ const nextWork = works[currentIndex + 1];
 
 usePageSeo({
   title: work.title,
-  ogImage: `${siteUrl}/og/works-${workSlug}.jpg`,
+  ogImage: `${siteUrl}${work.ogImage}`,
 });
 useSeoMeta({
   description: work.description,

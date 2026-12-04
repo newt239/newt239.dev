@@ -1,13 +1,13 @@
-import { readdirSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
 
 import { siteName, siteUrl } from "./app/lib/constants";
-import { socialLinks } from "./app/lib/links";
+import { apiUrl, socialLinks } from "./app/lib/links";
 import { shikiTheme } from "./app/lib/shiki";
 import { checkDiscordEmbeds } from "./scripts/check-discord-embeds";
 import { writeCspScriptHashes } from "./scripts/write-csp-script-hashes";
 
 // ライトボックスはクライアントでのみ描画されるため、変換なしの IPX ルートを明示的に prerender する
-const originalImageRoutes = readdirSync("public/images").map(
+const originalImageRoutes = (existsSync("public/images") ? readdirSync("public/images") : []).map(
   (file) => `/_ipx/_/images/${file}`
 );
 
@@ -94,7 +94,7 @@ export default defineNuxtConfig({
   },
 
   runtimeConfig: {
-    public: { discordEmbedAssetOrigin },
+    public: { contentApiUrl: process.env.CONTENT_API_URL ?? apiUrl, discordEmbedAssetOrigin },
   },
 
   nitro: {
