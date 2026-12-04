@@ -31,9 +31,14 @@ Nuxt 4 製の個人ポートフォリオ。SSG の出力を Cloudflare Workers �
 
 ## コンテンツとデータ
 
-- 作品（`content/works/`）の `images` の先頭がサムネイル兼 OG 画像になる
+- 作品・タイムライン・作品画像の正本は api.newt239.dev（D1 と R2）で、編集は admin.newt239.dev で行う。`content/works/` と `public/images/` は `pnpm run sync` が API から書き出す生成物なので、直接編集もコミットもしない
+  - `dev` / `build` / `generate` / `content` は先頭で同期する。ローカルの API を使うときは `CONTENT_API_URL=http://localhost:8787` を付ける
+  - タイムラインはビルド時に `useFetch` で API から取得してプリレンダする
+  - 管理画面で保存しても本番には反映されない。admin.newt239.dev の「デプロイ」から `cloudflare-workers.yml` を起動する
+- 作品の `images` の先頭がサムネイルになる。OG 画像は `public/og/works-<slug>.jpg` があればそれを、なければサムネイルを使う（同期スクリプトが frontmatter の `ogImage` を決める）
 - 作品の本文の見出しは `##` から書く
 - 作品の「リンク」節は `::link-card{url="…"}` でカードにする。取得できないリンク（bot を弾く、リンク切れ）はテキストリンクのまま残す
+  - `link-cards.json` に無い URL はテキストリンクで表示される。管理画面でリンクを足したら `pnpm run content` を実行して OG 画像とリンクカードをコミットする
 - OG 画像の生成には `~/Library/Fonts/FOT-UDKakugo_LargePr6N-{R,B}.otf` が必要（Adobe Fonts の同期）
 - 外部リンクの URL と `siteUrl` / `siteName` は直書きせず、[links.ts](app/lib/links.ts) と [constants.ts](app/lib/constants.ts) を参照する
 - 並び順は配列の記述順に頼らず、使う側で日付の降順に並べ替える
