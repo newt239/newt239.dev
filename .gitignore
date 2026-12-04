@@ -31,3 +31,4 @@ wrangler.toml
 # api.newt239.dev から同期する
 content/works/
 public/images/
+app/lib/article-list.json

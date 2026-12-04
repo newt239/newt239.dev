@@ -10,6 +10,7 @@ import { apiUrl } from "../app/lib/links.ts";
 const ROOT_DIR = join(import.meta.dirname, "..");
 const WORKS_DIR = join(ROOT_DIR, "content", "works");
 const IMAGES_DIR = join(ROOT_DIR, "public", "images");
+const ARTICLE_LIST_PATH = join(ROOT_DIR, "app", "lib", "article-list.json");
 const OG_DIR = join(ROOT_DIR, "public", "og");
 const API_URL = process.env.CONTENT_API_URL ?? apiUrl;
 
@@ -72,4 +73,15 @@ await Promise.all(
     })
 );
 
-console.log(`${API_URL} から作品 ${works.length} 件と画像 ${imageNames.size} 枚を同期しました`);
+type Article = { title: string; url: string; date: string; tags: string[] };
+
+// タグはまだサイトに表示しないため、一覧に必要な項目だけを書き出す
+const articles = (await (await fetchOk("/articles")).json()) as Article[];
+await writeFile(
+  ARTICLE_LIST_PATH,
+  `${JSON.stringify(articles.map(({ title, url, date }) => ({ title, url, date })), null, 2)}\n`,
+);
+
+console.log(
+  `${API_URL} から作品 ${works.length} 件、画像 ${imageNames.size} 枚、記事 ${articles.length} 件を同期しました`,
+);
