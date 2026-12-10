@@ -18,7 +18,11 @@ export default defineNuxtPlugin((nuxtApp) => {
     ? new IntersectionObserver(
         (entries) => {
           const shown = entries
-            .filter((entry) => entry.isIntersecting)
+            .filter(
+              (entry) =>
+                entry.isIntersecting ||
+                (entry.boundingClientRect.top < window.innerHeight && entry.boundingClientRect.bottom > 0)
+            )
             .toSorted(
               (a, b) =>
                 a.boundingClientRect.top - b.boundingClientRect.top ||

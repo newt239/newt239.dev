@@ -217,7 +217,6 @@ const closeLightbox = async () => {
       <nav class="work-nav" aria-label="作品ナビゲーション">
         <NuxtLink
           v-if="previousWork"
-          v-reveal
           :to="previousWork.path"
           rel="prev"
           :aria-label="`前の作品: ${previousWork.title}`"
@@ -229,13 +228,12 @@ const closeLightbox = async () => {
             <span class="work-nav-title">{{ previousWork.title }}</span>
           </span>
         </NuxtLink>
-        <NuxtLink v-reveal to="/works" class="work-nav-link surface-button is-all" aria-label="すべての作品">
+        <NuxtLink to="/works" class="work-nav-link surface-button is-all" aria-label="すべての作品">
           <IconLayoutGrid :size="20" aria-hidden="true" />
           <span class="work-nav-all-label">すべての作品</span>
         </NuxtLink>
         <NuxtLink
           v-if="nextWork"
-          v-reveal
           :to="nextWork.path"
           rel="next"
           :aria-label="`次の作品: ${nextWork.title}`"
