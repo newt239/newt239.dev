@@ -96,7 +96,7 @@ Nuxt 4 製の個人ポートフォリオ。SSG の出力を Cloudflare Workers �
 - インラインスクリプトを足したら、[write-csp-script-hashes.ts](scripts/write-csp-script-hashes.ts) の対象に加える
 - `style-src 'unsafe-inline'` は残す（Observatory で満点扱い）
 - フォントが適用されるかはローカルで判定しない（Chrome の HTTP キャッシュがポートをまたいで共有される）。プレビューデプロイで `html` の `wf-active` / `wf-inactive` を見る
-- 検証は `pnpm run generate` のあと `pnpm exec wrangler dev` で行う（`serve:static` は `_headers` を解釈しない）
+- 検証は `pnpm run generate` のあと `cf previews deploy .output/public` で出したプレビューで行う（`serve:static` と `cf dev` は `_headers` を解釈しない）
 
 ## エージェント向けディスカバラビリティ
 
@@ -114,6 +114,6 @@ Nuxt 4 製の個人ポートフォリオ。SSG の出力を Cloudflare Workers �
 
 ## デプロイ
 
-- Workers Static Assets で配信する。手元からデプロイするときは `.output/public` を使う（`dist` には古いビルドが残る）
-- `newt239.dev/*` は Workers Route で配信する。カスタムドメインへ切り替えるとダウンタイムが出る。route を外せば、ロールバック先として残してある Pages の配信に戻る
+- Workers Static Assets で配信し、設定は [cloudflare.config.ts](cloudflare.config.ts) に書く
+- `cf deploy` / `cf previews deploy` には必ず `.output/public` を渡す。省くと Nuxt を検出して `nuxt build`（SSR）を走らせる。`dist` には古いビルドが残る
 - Workers Builds が push ごとにビルドし、main は本番、それ以外のブランチはプレビューへ出す
