@@ -27,7 +27,7 @@ if (import.meta.client) {
     <main id="main-content" ref="main" tabindex="-1" class="wrapper">
       <slot />
     </main>
-    <Footer v-reveal />
+    <Footer />
   </div>
 </template>
 
