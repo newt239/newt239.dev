@@ -9,5 +9,13 @@ minimumReleaseAge: 10080
 minimumReleaseAgeExcludePrune: true
 minimumReleaseAgeExclude:
   - "@pnpm/exe.*"
+  - cf
+  - workerd
+  - miniflare
+  - "@cloudflare/workers-types"
+  - "@cloudflare/workerd-*"
+  - "@cloudflare/build-output-utils"
+  - "@cloudflare/config"
+  - "@cloudflare/runtime-types"
 update:
   githubActions: true

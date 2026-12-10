@@ -19,8 +19,7 @@ logs
 .env.*
 !.env.example
 
-wrangler.toml
-.wrangler/
+.cloudflare/
 
 .claude/settings.local.json
 .claude/last-session.json
