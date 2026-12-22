@@ -9,7 +9,6 @@ import satori from "satori";
 import sharp from "sharp";
 import { parse } from "yaml";
 
-import { formatPeriod } from "../app/utils/period.ts";
 import { siteName } from "../app/lib/constants.ts";
 import { themeVariables } from "../app/lib/theme.ts";
 
@@ -30,7 +29,7 @@ const FONT_FILES = {
 
 const WIDTH = 1200;
 const HEIGHT = 630;
-const SHOT_HEIGHT = 400;
+const SHOT_HEIGHT = 518;
 const CONTENT_WIDTH = 660;
 
 const themeColor = (name: string) => {
@@ -50,7 +49,6 @@ const COLORS = {
 
 type WorkFrontmatter = {
   title: string;
-  period: string;
   images: { src: string; alt: string }[];
 };
 
@@ -87,7 +85,7 @@ const render = async (node: unknown, fonts: Awaited<ReturnType<typeof loadFonts>
   console.log(`${outputPath.slice(ROOT_DIR.length + 1)} (${Math.round(size / 1024)} KB)`);
 };
 
-const workNode = (title: string, period: string, screenshot: string) => ({
+const workNode = (title: string, screenshot: string) => ({
   type: "div",
   props: {
     style: {
@@ -108,53 +106,26 @@ const workNode = (title: string, period: string, screenshot: string) => ({
         props: {
           style: {
             display: "flex",
-            flexDirection: "column",
-            justifyContent: "center",
-            gap: 18,
+            alignItems: "center",
+            justifyContent: "space-between",
             boxSizing: "border-box",
             width: WIDTH,
             height: HEIGHT - SHOT_HEIGHT,
-            padding: "0 56px",
+            padding: "0 48px",
           },
           children: [
             {
               type: "div",
               props: {
-                style: {
-                  display: "flex",
-                  fontSize: 54,
-                  fontWeight: 700,
-                  lineHeight: 1.2,
-                  color: COLORS.text,
-                },
+                style: { display: "flex", fontSize: 46, fontWeight: 700, color: COLORS.text },
                 children: title,
               },
             },
             {
               type: "div",
               props: {
-                style: { display: "flex", alignItems: "baseline", width: "100%" },
-                children: [
-                  {
-                    type: "div",
-                    props: {
-                      style: { display: "flex", fontSize: 30, color: COLORS.muted },
-                      children: formatPeriod(period),
-                    },
-                  },
-                  {
-                    type: "div",
-                    props: {
-                      style: {
-                        display: "flex",
-                        marginLeft: "auto",
-                        fontSize: 26,
-                        color: COLORS.muted,
-                      },
-                      children: siteName,
-                    },
-                  },
-                ],
+                style: { display: "flex", fontSize: 26, color: COLORS.muted },
+                children: siteName,
               },
             },
           ],
@@ -248,22 +219,30 @@ for (const file of files) {
   if (!frontmatter) {
     throw new Error(`frontmatter を読み取れません: ${file}`);
   }
-  // failsafe スキーマにしないと period: 2024.10 が数値 2024.1 に丸められて月が壊れる
-  const { title, period, images } = parse(frontmatter, {
-    schema: "failsafe",
-  }) as WorkFrontmatter;
+  const { title, images } = parse(frontmatter) as WorkFrontmatter;
   const [thumbnail] = images;
   if (!thumbnail) {
     throw new Error(`images が空です: ${file}`);
   }
-  const screenshotBuffer = await sharp(join(IMAGES_DIR, thumbnail.src))
-    .resize(WIDTH, SHOT_HEIGHT, { fit: "cover", position: "top" })
+  const source = join(IMAGES_DIR, thumbnail.src);
+  const { data: shot, info } = await sharp(source)
+    .resize(WIDTH, SHOT_HEIGHT, { fit: "inside" })
+    .png()
+    .toBuffer({ resolveWithObject: true });
+  const left = Math.round((WIDTH - info.width) / 2);
+  const top = Math.round((SHOT_HEIGHT - info.height) / 2);
+  const shadow = `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${SHOT_HEIGHT}"><filter id="blur" x="-20%" width="140%"><feGaussianBlur stdDeviation="14"/></filter><rect x="${left}" y="${top}" width="${info.width}" height="${info.height}" fill-opacity="0.35" filter="url(#blur)"/></svg>`;
+  const screenshotBuffer = await sharp(source)
+    .resize(WIDTH, SHOT_HEIGHT, { fit: "cover" })
+    .blur(40)
+    .modulate({ brightness: 0.92 })
+    .composite([{ input: Buffer.from(shadow) }, { input: shot, left, top }])
     .png()
     .toBuffer();
   const screenshot = `data:image/png;base64,${screenshotBuffer.toString("base64")}`;
   const slug = file.replace(/\.md$/, "");
   await render(
-    workNode(title, period, screenshot),
+    workNode(title, screenshot),
     fonts,
     join(OUTPUT_DIR, `works-${slug}.jpg`)
   );
