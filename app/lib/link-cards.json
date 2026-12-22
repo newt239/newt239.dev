@@ -15,6 +15,14 @@
     "image": "/link-cards/cadc586d4045-image.webp",
     "icon": "/link-cards/icon-github.com.webp"
   },
+  "https://github.com/karaokebu/tidy": {
+    "kind": "generic",
+    "title": "GitHub - karaokebu/tidy: 🏆 ハックツハッカソン ティラノカップ 2026 最優秀賞受賞 【tidy】",
+    "description": "🏆 ハックツハッカソン ティラノカップ 2026 最優秀賞受賞 【tidy】. Contribute to karaokebu/tidy development by creating an account on GitHub.",
+    "domain": "github.com",
+    "image": "/link-cards/00573119b2ae-image.webp",
+    "icon": "/link-cards/icon-github.com.webp"
+  },
   "https://github.com/newt239/ginga-ui": {
     "kind": "generic",
     "title": "GitHub - newt239/ginga-ui: brand-new UI component library for React",
@@ -139,6 +147,14 @@
     "image": "/link-cards/ac0952f53a83-image.webp",
     "icon": "/link-cards/icon-sit-bus.vercel.app.webp"
   },
+  "https://tidy.stream/": {
+    "kind": "generic",
+    "title": "Tidy",
+    "description": "Put your phones side by side and piece one picture back together with friends.",
+    "domain": "tidy.stream",
+    "image": "/link-cards/6519ae15efdf-image.webp",
+    "icon": "/link-cards/icon-tidy.stream.webp"
+  },
   "https://timetbl.sic.shibaura-it.ac.jp/": {
     "kind": "generic",
     "title": "芝浦工業大学 時間割検索システム",
@@ -146,6 +162,14 @@
     "domain": "timetbl.sic.shibaura-it.ac.jp",
     "image": "/link-cards/02d5943fcf4a-image.webp",
     "icon": "/link-cards/icon-timetbl.sic.shibaura-it.ac.jp.webp"
+  },
+  "https://topaz.dev/projects/hfrb9cnbbybapssq": {
+    "kind": "generic",
+    "title": "Tidy ~画面がピースの協力パズル~",
+    "description": "複数の端末に配信されている動画をヒントに、端末を正しい位置に並べるWebゲーム",
+    "domain": "topaz.dev",
+    "image": "/link-cards/bd9a1247809f-image.webp",
+    "icon": "/link-cards/icon-topaz.dev.webp"
   },
   "https://www.npmjs.com/package/@ginga-ui/core": {
     "kind": "generic",
