@@ -7,7 +7,7 @@ export default defineNuxtPlugin((nuxtApp) => {
     });
     // ガードは vue-router の popstate 処理の中で走りフラグより先に評価されるため、描画直前の afterEach で外す
     nuxtApp.$router.afterEach((to) => {
-      if (skipTransition) to.meta.pageTransition = false;
+      if (skipTransition) to.meta.pageTransition = { css: false };
     });
     nuxtApp.hook("page:finish", () => {
       skipTransition = false;
